@@ -623,81 +623,11 @@ async def get_nowcast_forecast(lon: float, lat: float) -> str:
     return response
 
 
-# @mcp.tool()
-# async def get_alerts(state: str) -> str:
-#     """Get weather alerts for a US state.
+# Entry point for script execution
+def main():
+    """Entry point for the MCP server"""
+    mcp.run(transport="stdio")
 
-#     Args:
-#         state: Two-letter US state code (e.g. CA, NY)
-#     """
-#     url = f"{NWS_API_BASE}/alerts/active/area/{state}"
-#     data = await make_nws_request(url)
-
-#     if not data or "features" not in data:
-#         return "Unable to fetch alerts or no alerts found."
-
-#     if not data["features"]:
-#         return "No active alerts for this state."
-
-#     alerts = [format_alert(feature) for feature in data["features"]]
-#     return "\n---\n".join(alerts)
-
-# @mcp.tool()
-# async def get_forecast(latitude: float, longitude: float) -> str:
-#     """Get weather forecast for a location.
-
-#     Args:
-#         latitude: Latitude of the location
-#         longitude: Longitude of the location
-#     """
-#     # First get the forecast grid endpoint
-#     points_url = f"{NWS_API_BASE}/points/{latitude},{longitude}"
-#     points_data = await make_nws_request(points_url)
-
-#     if not points_data:
-#         return "Unable to fetch forecast data for this location."
-
-#     # Get the forecast URL from the points response
-#     forecast_url = points_data["properties"]["forecast"]
-#     forecast_data = await make_nws_request(forecast_url)
-
-#     if not forecast_data:
-#         return "Unable to fetch detailed forecast."
-
-#     # Format the periods into a readable forecast
-#     periods = forecast_data["properties"]["periods"]
-#     forecasts = []
-#     for period in periods[:5]:  # Only show next 5 periods
-#         forecast = f"""
-# {period['name']}:
-# Temperature: {period['temperature']}°{period['temperatureUnit']}
-# Wind: {period['windSpeed']} {period['windDirection']}
-# Forecast: {period['detailedForecast']}
-# """
-#         forecasts.append(forecast)
-
-#     return "\n---\n".join(forecasts)
-
-# async def main():
-#     """사용자로부터 위경도 좌표를 입력받아 날씨 정보를 조회합니다."""
-#     print("위경도 좌표를 입력해주세요.")
-#     try:
-#         lon = float(input("경도 (예: 127.1234): ").strip())
-#         lat = float(input("위도 (예: 37.5678): ").strip())
-        
-#         # 한반도 영역 검사 (대략적인 범위)
-#         if not (124 <= lon <= 132):
-#             print("경도가 한반도 영역을 벗어났습니다. (124 ~ 132)")
-#             return
-#         if not (33 <= lat <= 43):
-#             print("위도가 한반도 영역을 벗어났습니다. (33 ~ 43)")
-#             return
-            
-#         response = await get_weather(lon, lat)
-#         print(response)
-#     except ValueError:
-#         print("잘못된 입력입니다. 숫자 형식으로 입력해주세요.")
 
 if __name__ == "__main__":
-    mcp.run(transport="stdio")
-    # asyncio.run(main()) 
+    main()

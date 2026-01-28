@@ -1,5 +1,5 @@
 [project]
-name = "korea-weather"
+name = "iflow-mcp_ohhan777_korea-weather"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
@@ -9,3 +9,6 @@ dependencies = [
     "mcp[cli]>=1.6.0",
     "requests>=2.32.3",
 ]
+
+[project.scripts]
+korea-weather = "korea_weather:main"
